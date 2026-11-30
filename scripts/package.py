@@ -76,6 +76,8 @@ def main():
     (output / "projects/README.txt").write_text("Loopa project slots are saved here.\n")
     shutil.copyfile(ROOT / "LICENSE", output / "LICENSE")
     shutil.copyfile(ROOT / "README.md", output / "README.md")
+    (output / "assets").mkdir()
+    shutil.copyfile(ROOT / "assets/loopabm-bulkymidi.png", output / "assets/loopabm-bulkymidi.png")
     manifest = {
         "project": "Loopa Synth / BulkyMidi", "models": list(found),
         "build_type": args.build_type,

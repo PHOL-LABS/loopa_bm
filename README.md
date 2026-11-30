@@ -1,14 +1,39 @@
-# Loopa Synth for BulkyMidi
+# LoopABM — looper for BulkyMidi
 
-Circle firmware for Raspberry Pi, using the BulkyMidi wiring supplied in
-`dexed_sh1106`. The original Linux application is preserved in `legacy/`;
-its optional Git submodules remain in `3rdparty/`.
+LoopABM gives owners of MiniDexed-compatible BulkyMidi hardware an affordable
+sampler with recording and looping capabilities, using their existing Raspberry
+Pi, DAC, SH1106 display, buttons and encoder. It runs directly on Circle, without
+Linux, and replaces the DX7 emulation with a four-track sampler/looper.
 
-The firmware is a new hardware-independent sampler/looper engine with Circle
-adapters, using MiniDexed-PHL's boot/build approach and SH1106 driver. It does
-not run Linux or the DX7 engine. Loopa's Hermite sample interpolation is retained.
+Recording currently captures the internal sampler output. Recording external
+microphones or line inputs requires an ADC and an additional input adapter.
+
+## Project identity and credits
+
+LoopABM is an independent project, separate from **LOOPA by
+[AFTERSOUND.TECH](https://aftersound.tech/) / [ferluht](https://github.com/ferluht)**.
+Early [ferluht/loopa code](https://github.com/ferluht/loopa) served as a reference
+for this implementation. Only a small amount of that code is reused in the
+active firmware, including the Hermite sample interpolation; the sampler/looper
+engine and Circle integration are largely new implementations.
+
+LoopABM implements a much smaller set of functions than ferluht's LOOPA product.
+It is not a replacement for the full instrument. **For the full LOOPA experience,
+we recommend supporting ferluht and buying the official product when available
+through [AFTERSOUND.TECH](https://aftersound.tech/).**
+
+LoopABM is also **completely unrelated to [midiphy's LoopA](https://www.midiphy.com/)**.
+The similar names do not imply any connection to that project.
+
+The historical Linux source is preserved separately in `legacy/` for reference;
+its optional Git submodules remain in `3rdparty/`. This archive is not the code
+running on BulkyMidi. The firmware uses MiniDexed-PHL's boot/build approach and
+SH1106 driver, with the BulkyMidi wiring supplied in `dexed_sh1106`. Existing
+source attribution and GPL licensing are retained.
 
 ## Hardware
+
+![LoopABM running on a Raspberry Pi 4 with BulkyMidi hardware and an SH1106 display](assets/loopabm-bulkymidi.png)
 
 | Function | BCM GPIO / setting |
 | --- | --- |
@@ -97,7 +122,7 @@ Builds fetch circle-stdlib v17.2 at `83efe0b4`, with its recorded Circle
 `3bbfd6e3` and newlib `523c2e0f` revisions. These are pinned independently of
 the supplied local reference folders; a clean checkout needs neither folder.
 MiniDexed's additional short Circle override is not used. The WLAN nested
-dependency is fetched because circle-stdlib builds it, but Loopa does not enable
+dependency is fetched because circle-stdlib builds it, but LoopABM does not enable
 networking. No original Linux submodules are needed for the firmware build.
 
 The default build directory is `build/`; `BUILD_ROOT=/tmp/loopa-build` is useful
@@ -133,7 +158,7 @@ with a file checksum manifest. It refuses to overwrite an existing output
 directory. Extract the ZIP's **contents** onto a FAT32 SD boot partition, then
 boot BulkyMidi. This is a partition payload, not a raw disk image.
 
-## Validation and remaining parity
+## Validation and limitations
 
 Both builds retain the confirmed startup through the SH1106, including 500 ms
 status pauses, a bounded framebuffer, HDMI hotplug settings and deferred tape
@@ -151,11 +176,13 @@ scripts. Test coverage includes sampler bounds, stereo, MIDI running status,
 loop/overdub/mute, WAV formats, malformed files and project round trips.
 
 Physical boot, DAC sound, display and control behavior require testing on the
-actual BulkyMidi unit. Cross-compilation and host tests do not establish those
-hardware results. This port implements the sampler/four-tape workflow; the
-Linux application's XML project format, original effect racks, arpeggiator,
-scale tools, tape speed/reverse/pattern editing, Arduino UI and networking are
-preserved in `legacy/` and are not yet available in the Circle firmware.
+actual BulkyMidi unit. Raspberry Pi 4 startup and SH1106 operation without HDMI
+have been confirmed by the maintainer. Cross-compilation and host tests alone
+do not establish other hardware results. LoopABM implements a limited
+sampler/four-tape workflow. The historical Linux reference's XML project format,
+effect racks, arpeggiator, scale tools, tape speed/reverse/pattern editing,
+Arduino UI and networking remain archived in `legacy/` and are not implemented
+in LoopABM.
 The new `.lpa` format is not interchangeable with Linux Loopa XML projects.
 
 Audio rendering uses no allocations, filesystem I/O or locks. The main loop
