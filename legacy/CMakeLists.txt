@@ -7,8 +7,8 @@ endif()
 
 if (MACOSX)
     set(BUILD_TESTING OFF)
-    add_subdirectory(3rdparty/rtmidi)
-    add_subdirectory(3rdparty/rtaudio)
+    add_subdirectory(../3rdparty/rtmidi)
+    add_subdirectory(../3rdparty/rtaudio)
 else()
     FIND_LIBRARY(rtaudio NAMES RtAudio)
     FIND_LIBRARY(rtmidi NAMES RtMidi)
@@ -26,16 +26,16 @@ include_directories(instruments)
 include_directories(utils)
 include_directories(arduino/loopa)
 include_directories(3rdparty)
-include_directories(3rdparty/nanogui/include)
-include_directories(3rdparty/nanogui/ext/eigen)
-include_directories(3rdparty/nanogui/ext/glfw/include)
-include_directories(3rdparty/nanogui/ext/nanovg/src)
-include_directories(3rdparty/tinyxml2)
+include_directories(../3rdparty/nanogui/include)
+include_directories(../3rdparty/nanogui/ext/eigen)
+include_directories(../3rdparty/nanogui/ext/glfw/include)
+include_directories(../3rdparty/nanogui/ext/nanovg/src)
+include_directories(../3rdparty/tinyxml2)
 
 set(LIBSAMPLERATE_TESTS OFF)
 set(LIBSAMPLERATE_EXAMPLES OFF)
 set(LIBSAMPLERATE_INSTALL OFF)
-add_subdirectory(3rdparty/libsamplerate)
+add_subdirectory(../3rdparty/libsamplerate)
 
 if(NOT MACOS)
 include_directories(/opt/vc/include)
@@ -77,11 +77,11 @@ add_executable(loopa
         instruments/Sampler/Sampler.cpp
         instruments/Sampler/SampleKit.cpp
         instruments/MicInput/MicInput.cpp
-        3rdparty/Adafruit-GFX-offscreen/Adafruit_GFX.cpp
+        ../3rdparty/Adafruit-GFX-offscreen/Adafruit_GFX.cpp
         utils/SerialPort.cpp
 #        effects_audio/LoopMatrix/LoopMatrix.cpp
         effects_audio/Tanhx/Tanhx.cpp
-        3rdparty/tinyxml2/tinyxml2.cpp)
+        ../3rdparty/tinyxml2/tinyxml2.cpp)
 
 set(CMAKE_CXX_FLAGS "-O3 -mcpu=arm1176jzf-s -mfpu=vfp -mfloat-abi=hard -Wno-cpp") # -mcpu=arm1176jzf-s -mfpu=vfp -mfloat-abi=hard -Wall -Wextra")
 #target_compile_options(rpidaw PRIVATE -Ofast)

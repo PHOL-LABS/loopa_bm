@@ -1,0 +1,95 @@
+name: Loopa BulkyMidi
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Sampler and storage tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test with address and undefined-behavior sanitizers
+        run: bash scripts/test.sh
+      - name: Check build scripts
+        run: |
+          bash -n build.sh scripts/*.sh
+          python3 -m compileall -q scripts
+  kernel:
+    name: Raspberry Pi ${{ matrix.rpi }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {rpi: 1, bits: 32}
+          - {rpi: 2, bits: 32}
+          - {rpi: 3, bits: 64}
+          - {rpi: 4, bits: 64}
+          - {rpi: 5, bits: 64}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Arm compiler
+        run: bash scripts/toolchain.sh ${{ matrix.bits }}
+      - name: Compile Circle and Loopa
+        run: RPI=${{ matrix.rpi }} bash build.sh
+      - name: Compile diagnostic Loopa
+        run: BUILD_TYPE=debug RPI=${{ matrix.rpi }} bash build.sh
+      - name: Build Pi 4 boot stub
+        if: matrix.rpi == 4
+        run: |
+          export PATH="$PWD/.cache/tools/arm-gnu-toolchain-13.3.rel1-x86_64-aarch64-none-elf/bin:$PATH"
+          make -C build/deps/circle-stdlib/libs/circle/boot armstub64
+          cp build/deps/circle-stdlib/libs/circle/boot/armstub8-rpi4.bin build/rpi4/
+          cp build/deps/circle-stdlib/libs/circle/boot/armstub8-rpi4.bin build/rpi4-debug/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kernel-rpi${{ matrix.rpi }}
+          path: |
+            build/rpi${{ matrix.rpi }}/*.img
+            build/rpi${{ matrix.rpi }}/*.bin
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kernel-debug-rpi${{ matrix.rpi }}
+          path: |
+            build/rpi${{ matrix.rpi }}-debug/*.img
+            build/rpi${{ matrix.rpi }}-debug/*.bin
+          if-no-files-found: error
+  sdcard:
+    name: SD card package (${{ matrix.build_type }})
+    needs: [test, kernel]
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        include:
+          - {build_type: release, suffix: '', artifact: kernel, output: sdcard}
+          - {build_type: debug, suffix: '-debug', artifact: kernel-debug, output: sdcard-debug}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ matrix.artifact }}-rpi*
+          path: build/downloaded
+      - name: Assemble kernels
+        env:
+          KERNEL_ARTIFACT: ${{ matrix.artifact }}
+          SUFFIX: ${{ matrix.suffix }}
+        run: |
+          for model in 1 2 3 4 5; do
+            mkdir -p "build/rpi$model$SUFFIX"
+            cp "build/downloaded/$KERNEL_ARTIFACT-rpi$model/"* "build/rpi$model$SUFFIX/"
+          done
+          mkdir -p build/deps/circle-stdlib/libs/circle/boot
+          cp "build/rpi4$SUFFIX/armstub8-rpi4.bin" build/deps/circle-stdlib/libs/circle/boot/
+      - name: Package firmware, samples and hardware configuration
+        run: python3 scripts/package.py --require-all --build-type ${{ matrix.build_type }} --output dist/${{ matrix.output }}
+      - name: Verify shared startup settings and delivered kernels
+        run: python3 scripts/verify_package.py dist/${{ matrix.output }}.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Loopa-BulkyMidi-${{ matrix.build_type }}-${{ github.sha }}
+          path: dist/${{ matrix.output }}.zip
+          if-no-files-found: error

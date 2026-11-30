@@ -1,0 +1,23 @@
+[all]
+boot_delay=1
+disable_splash=0
+force_eeprom_read=0
+gpu_mem=16
+disable_overscan=0
+# Preserve the HDMI setting from the working diagnostic package (Pi 1-4).
+hdmi_force_hotplug=1
+
+[pi3]
+arm_64bit=1
+
+[pi4]
+arm_64bit=1
+armstub=armstub8-rpi4.bin
+kernel=kernel8-rpi4.img
+
+[pi02]
+arm_64bit=1
+
+[pi5]
+arm_64bit=1
+kernel=kernel_2712.img

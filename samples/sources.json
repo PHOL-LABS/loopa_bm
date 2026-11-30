@@ -1,0 +1,222 @@
+{
+  "libraries": {
+    "vcsl": {
+      "repository": "sgossner/VCSL",
+      "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+      "license_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+    },
+    "vsco": {
+      "repository": "sgossner/VSCO-2-CE",
+      "revision": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "mapping_revision": "6dd651d55dde97fd4028699be9d4481f26917891",
+      "license_blob": "670154e3538863b2d9891fd5483160fbdfc89164"
+    }
+  },
+  "samples": [
+    {
+      "number": 5,
+      "name": "Grand piano",
+      "library": "vcsl",
+      "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C4_v2_rr1_Player.wav",
+      "blob_sha1": "09dfd90293a537066bd825dac73f823bf46d0aa9"
+    },
+    {
+      "number": 6,
+      "name": "Upright piano",
+      "library": "vcsl",
+      "path": "Chordophones/Zithers/Upright Piano, Yamaha/Sustains/Upright1_Sus_C4_vl2_rr1.wav",
+      "blob_sha1": "29efe51f08dcca83c476139a97fdc49aec6a9471"
+    },
+    {
+      "number": 7,
+      "name": "FM electric piano",
+      "library": "vcsl",
+      "path": "Electrophones/TX81Z/FM Piano/FMPiano_C4_vl2.wav",
+      "blob_sha1": "5786a9fa63713f56bb2b945053331169a6c9fdaf"
+    },
+    {
+      "number": 8,
+      "name": "Bowed psaltery",
+      "library": "vcsl",
+      "path": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_C4_Main_LongBow_rr1.wav",
+      "blob_sha1": "a7168b43cf9065fea40a8d8a5062aace13b05254"
+    },
+    {
+      "number": 9,
+      "name": "Harpsichord",
+      "library": "vcsl",
+      "path": "Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_C4_rr1.wav",
+      "blob_sha1": "7f62219d9dd205b7c66314d6b089add619e08dd5"
+    },
+    {
+      "number": 10,
+      "name": "Folk harp",
+      "library": "vcsl",
+      "path": "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C4_v2_RR1.wav",
+      "blob_sha1": "7118eaa188436970e23b28019b5b6e7fe6a1b5ef"
+    },
+    {
+      "number": 11,
+      "name": "Plucked psaltery",
+      "library": "vcsl",
+      "path": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+      "blob_sha1": "3f42b5e37fa8728136c6b439f5de9eec76474bc1"
+    },
+    {
+      "number": 12,
+      "name": "Kalimba",
+      "library": "vcsl",
+      "path": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_C#4_k5_50_100_rr2.wav",
+      "blob_sha1": "d5609bd3ca8d16fff82e4c380c189122a0d00484"
+    },
+    {
+      "number": 13,
+      "name": "Marimba",
+      "library": "vcsl",
+      "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+      "blob_sha1": "85c657dd0a8f58808efad5e9184d5b9124285512"
+    },
+    {
+      "number": 14,
+      "name": "Vibraphone",
+      "library": "vcsl",
+      "path": "Idiophones/Struck Idiophones/Vibraphone/Hard Mallets/Vibes_hard_D4_v2_rr1_Main.wav",
+      "blob_sha1": "608c881830b1e7887054cff275de3ce9e98f8581"
+    },
+    {
+      "number": 15,
+      "name": "Glockenspiel",
+      "library": "vcsl",
+      "path": "Idiophones/Struck Idiophones/Glockenspiel/glock_medium_C5_01.wav",
+      "blob_sha1": "db079c70946137f543820b6a6ac023d0afaac47c"
+    },
+    {
+      "number": 16,
+      "name": "Xylophone",
+      "library": "vcsl",
+      "path": "Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_C4_ff_01_far.wav",
+      "blob_sha1": "af5c4ea6431fc38aa5049cd202dde9e58102e6b7"
+    },
+    {
+      "number": 17,
+      "name": "Strumstick",
+      "library": "vcsl",
+      "path": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_C#4_vl2_rr1.wav",
+      "blob_sha1": "0f252adb0f9067a51845f60dcbbb48b5930006d7"
+    },
+    {
+      "number": 18,
+      "name": "Pipe organ",
+      "library": "vcsl",
+      "path": "Aerophones/Edge-blown Aerophones/Pipe Organ/Loud/Rode_Man3Open_C4.wav",
+      "blob_sha1": "e1edb88fdb776827136e0c72cd37c1ea5f931cec"
+    },
+    {
+      "number": 19,
+      "name": "Renaissance organ",
+      "library": "vcsl",
+      "path": "Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_C4_rr1.wav",
+      "blob_sha1": "d2aac7cb41fbba8b52916a49db94b9346401ec14"
+    },
+    {
+      "number": 20,
+      "name": "Alto recorder",
+      "library": "vcsl",
+      "path": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/Sustain/AltRecorder_Sus_C4_rr1_Main.wav",
+      "blob_sha1": "78fe319e7b12f99fd83647332f48ce4adc09ddbe"
+    },
+    {
+      "number": 21,
+      "name": "Ocarina",
+      "library": "vcsl",
+      "path": "Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/SusVib/StdOcarina_SusVib_C4.wav",
+      "blob_sha1": "19dfda754b2c8d50b7f84993f53864d793c94c46"
+    },
+    {
+      "number": 22,
+      "name": "Harmonica",
+      "library": "vcsl",
+      "path": "Aerophones/Free Aerophones/Harmonica-Hohner-Special20-C/Sustains/Normal/Hohner-Special20_Normal_C4.wav",
+      "blob_sha1": "fd3b6a0d917520b051e9ea64f5901ed195c27dc3"
+    },
+    {
+      "number": 23,
+      "name": "Tenor saxophone",
+      "library": "vcsl",
+      "path": "Aerophones/Reed Aerophones/Tenor Saxophone/Non-Vibrato/BrettTenor_NV_Main_C4_vl2_rr1.wav",
+      "blob_sha1": "9e9df9d0336413de8ba7b3aa4f0a564bdee17346"
+    },
+    {
+      "number": 24,
+      "name": "Flute",
+      "library": "vsco",
+      "path": "Woodwinds/Flute/susvib/LDFlute_susvib_C3_v1_1.wav",
+      "blob_sha1": "50220315ef8ca85e92b8809f6c0e15a0c4954cce",
+      "mapping_file": "FluteSusVib.sfz"
+    },
+    {
+      "number": 25,
+      "name": "Oboe",
+      "library": "vsco",
+      "path": "Woodwinds/Oboe/Sus/Oboe_Sus_D3_v3_Main.wav",
+      "blob_sha1": "807d1b60150381bcbbfa7adba01f6c9d1d9e56f2",
+      "mapping_file": "OboeSusNV.sfz"
+    },
+    {
+      "number": 26,
+      "name": "Clarinet",
+      "library": "vsco",
+      "path": "Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v2_rr1_sum.wav",
+      "blob_sha1": "dfffae60b3793d9687b2cb2c9b3850f593c723c6",
+      "mapping_file": "ClarinetSus.sfz"
+    },
+    {
+      "number": 27,
+      "name": "Bassoon",
+      "library": "vsco",
+      "path": "Woodwinds/Bassoon/sus/PSBassoon_C3_v2_1.wav",
+      "blob_sha1": "7778b0fa352d6466272f2e0a7b053ca38ac1e35f",
+      "mapping_file": "BassoonSus.sfz"
+    },
+    {
+      "number": 28,
+      "name": "Trumpet",
+      "library": "vsco",
+      "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_C3_v3_rr1.wav",
+      "blob_sha1": "d5490467cf68db010843924b975fd71edfc41273",
+      "mapping_file": "TrumpetSus.sfz"
+    },
+    {
+      "number": 29,
+      "name": "French horn",
+      "library": "vsco",
+      "path": "Brass/F Horn/sus/MOHorn_sus_C3_v3_1.wav",
+      "blob_sha1": "69e3187ccc4d4338931d412a9f50978ca576db5c",
+      "mapping_file": "FHornSus.sfz"
+    },
+    {
+      "number": 30,
+      "name": "Violin",
+      "library": "vsco",
+      "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_f.wav",
+      "blob_sha1": "8a700075b7ae2f19c1c56108738324dfba6959e8",
+      "mapping_file": "SViolinVib.sfz"
+    },
+    {
+      "number": 31,
+      "name": "Cello",
+      "library": "vsco",
+      "path": "Strings/Cello Section/susvib/susvib_C3_v3_1.wav",
+      "blob_sha1": "a192845091cb8e669c72d3ff4a88eb1c5968e626",
+      "mapping_file": "CelloEnsSusVib.sfz"
+    },
+    {
+      "number": 32,
+      "name": "Viola ensemble",
+      "library": "vsco",
+      "path": "Strings/Viola Section/susvib/ViolaEns_susvib_C4_v2_1.wav",
+      "blob_sha1": "4561f010d9b6de44b121246731042d1879d38ab7",
+      "mapping_file": "ViolaEnsSusVib.sfz"
+    }
+  ]
+}
