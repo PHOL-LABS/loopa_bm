@@ -33,6 +33,9 @@ source attribution and GPL licensing are retained.
 
 ## Hardware
 
+An adapted **LoopABM FP4 faceplate** is available with the current button labels
+and centered LoopABM branding. See the [KiCad project, preview and fabrication files](hardware/faceplates/LoopABM%20FP4/README.md).
+
 ![LoopABM running on a Raspberry Pi 4 with BulkyMidi hardware and an SH1106 display](assets/loopabm-bulkymidi.png)
 
 | Function | BCM GPIO / setting |
